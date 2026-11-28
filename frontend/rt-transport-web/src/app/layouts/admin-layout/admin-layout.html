@@ -1,0 +1,14 @@
+<div
+  class="admin-shell"
+  [class.sidebar-collapsed]="sidebarCollapsed"
+  [class.mobile-sidebar-open]="mobileSidebarOpen"
+>
+  <app-sidebar [collapsed]="sidebarCollapsed" />
+
+  <div class="workspace">
+    <app-header (menuToggle)="toggleSidebar()" />
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

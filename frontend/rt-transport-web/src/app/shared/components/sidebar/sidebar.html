@@ -1,0 +1,43 @@
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-mark">RT</span>
+    <span class="brand-name">Fleet Management</span>
+  </div>
+
+  <nav class="navigation" aria-label="Main navigation">
+    @for (item of items; track item.label) {
+      @if (item.route) {
+        <a
+          class="nav-link"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [attr.title]="collapsed ? item.label : null"
+        >
+          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span class="nav-label">{{ item.label }}</span>
+          @if (item.expandable) {
+            <span class="nav-chevron" aria-hidden="true">‹</span>
+          }
+        </a>
+      } @else {
+        <span
+          class="nav-link nav-link-muted"
+          [attr.title]="collapsed ? item.label : null"
+          aria-disabled="true"
+        >
+          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span class="nav-label">{{ item.label }}</span>
+          @if (item.expandable) {
+            <span class="nav-chevron" aria-hidden="true">‹</span>
+          }
+        </span>
+      }
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <span>R&amp;T TRANSPORT</span>
+    <span class="version">OPERATIONS</span>
+  </div>
+</aside>

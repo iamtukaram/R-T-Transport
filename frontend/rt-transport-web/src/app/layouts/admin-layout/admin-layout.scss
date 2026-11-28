@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.admin-shell {
+  --sidebar-width: 238px;
+  background: #f3f5f7;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  transition: grid-template-columns 180ms ease;
+}
+
+.admin-shell.sidebar-collapsed {
+  --sidebar-width: 76px;
+}
+
+.workspace {
+  min-width: 0;
+}
+
+.page-content {
+  margin: 0 auto;
+  max-width: 1700px;
+  padding: 23px 24px 30px;
+}
+
+@media (max-width: 800px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  app-sidebar {
+    display: none;
+  }
+
+  .admin-shell.mobile-sidebar-open app-sidebar {
+    box-shadow: 8px 0 24px rgb(18 37 51 / 18%);
+    display: block;
+    left: 0;
+    position: fixed;
+    top: 58px;
+    width: 238px;
+    z-index: 20;
+  }
+
+  .page-content {
+    padding: 18px 16px 25px;
+  }
+}
